@@ -87,3 +87,7 @@ be copied as a single file); it depends on nothing itself.
 
 - `docs/RUNGS.md`: the full record: claim, kill criterion, protocol, both
   30-row result tables verbatim, the verdict, and the observations.
+- `data/cholesky_sweep.json`: all 60 median timing configurations, derived
+  ratios, the two kill-criterion hits, and machine metadata. Per-repetition
+  arrays are not preserved in this artifact; it is summary timing data, not
+  a raw-repetition record.
