@@ -1,4 +1,4 @@
-# batched-tiny-linalg (A1 seed repo)
+# batched-tiny-linalg
 
 Warp-per-matrix and thread-per-matrix, register-resident batched Cholesky
 factor+solve for tiny SPD matrices (n <= 32), hand-written CUDA vs cuSOLVER
