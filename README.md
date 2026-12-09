@@ -72,6 +72,17 @@ Standalone seed repo: no dependencies beyond the CUDA toolkit and Eigen.
 Other projects vendor FROM here (`include/btl/cholesky.cuh` is designed to
 be copied as a single file); it depends on nothing itself.
 
+## Future directions / restart
+
+- **Activation:** reopen only for the deferred `src/alloc.cuh` MemMode work
+  or an explicitly requested small-matrix consumer A/B; the measured
+  Cholesky rung is complete.
+- **Next artifact:** either MemMode or a consumer-specific comparison in BA,
+  EKF, or calibration. Application A/Bs stay behind the owning project's
+  correctness and timing gates; this is not an active optimization queue.
+- **First gate:** the existing CTest suite, followed by the owning project's
+  correctness and timing gates before adopting any consumer-side change.
+
 ## Deeper reading
 
 - `docs/RUNGS.md`: the full record: claim, kill criterion, protocol, both
