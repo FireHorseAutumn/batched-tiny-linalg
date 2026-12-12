@@ -24,9 +24,10 @@ storage, SPD batches A = B Bᵀ + nI. GPU times are CUDA-event medians
 (20 iters, 5 warmup); Eigen CPU is fixed-size `Eigen::LLT` single-thread.
 cuSOLVER = `potrfBatched` + `potrsBatched`; its in-place A/rhs restores and
 pointer-array setup are **excluded** from its timing (generous to cuSOLVER).
-btl reads A and writes L separately; cuSOLVER factors in place. Full data:
-`bench_cholesky_results.json` (gitignored, regenerate with
-`./build/bench_cholesky`).
+btl reads A and writes L separately; cuSOLVER factors in place. The committed
+[60-configuration median record](../data/cholesky_sweep.json) includes both
+kill-criterion hits. It preserves aggregate medians, not the original
+per-repetition arrays; those arrays were reduced before serialization.
 
 ## float32 (ms, median of 20 GPU / 5-11 CPU iters, warmup first)
 
